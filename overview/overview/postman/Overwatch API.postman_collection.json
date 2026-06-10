@@ -1,0 +1,266 @@
+{
+  "info": {
+    "_postman_id": "5c952b7e-23ac-4e59-abfb-5eb9e54db871",
+    "name": "Overwatch API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54056217",
+    "_collection_link": "https://go.postman.co/collection/54056217-5c952b7e-23ac-4e59-abfb-5eb9e54db871?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Herois",
+      "item": [
+        {
+          "name": "GET",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herois",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "herois"
+              ]
+            },
+            "description": "Lista todos os heróis cadastrados\n\nif (request.method == 'GET' && request.url.path == 'herois') {  \nfinal result = db.select('SELECT \\* FROM herois');\n\n```\n  return Response.ok(\n    jsonEncode(result),\n    headers: {\n      'Content-Type': 'application/json',\n      'Access-Control-Allow-Origin': '*',\n    },\n  );\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Busca por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herois/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "herois",
+                "1"
+              ]
+            },
+            "description": "Buscar herois por ID\n\nif (request.method == 'GET' &&  \nrequest.url.pathSegments.length == 2 &&  \nrequest.url.pathSegments\\[0\\] == 'herois') {  \nfinal id = request.url.pathSegments\\[1\\];\n\n```\n  final result = db.select('SELECT * FROM heroes WHERE id = ?', [id]);\n  if (result.isEmpty) {\n    return Response(404, body: 'Hero não encontrado');\n  }\n  return Response.ok(\n    jsonEncode(result),\n    headers: {\n      'Content-Type': 'application/json',\n      'Access-Control-Allow-Origin': '*',\n    },\n  );\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "CRIAR",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herois",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "herois"
+              ]
+            },
+            "description": "Criar herois\n\nif (request.method == 'POST' && request.url.path == 'herois') {  \nfinal body = jsonDecode(await request.readAsString());\n\n```\n  if (body['nome'] == null || body['classe'] == null) {\n    return Response(400, body: 'Nome e classe são obrigatórios');\n  }\n  db.execute('INSERT INTO herois (nome, classe) VALUES (?, ?)', [\n    body['nome'],\n    body['classe'],\n  ]);\n  return Response(201);\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Atuaizar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herois",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "herois"
+              ]
+            },
+            "description": "{  \n\"nome\": \"Genji\",  \n\"classe\": \"Dano\"  \n}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herois",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "herois"
+              ]
+            },
+            "description": "if (request.method == 'DELETE' &&  \nrequest.url.pathSegments.length == 2 &&  \nrequest.url.pathSegments\\[0\\] == 'herois') {  \nfinal id = request.url.pathSegments\\[1\\];\n\n```\n  db.execute('DELETE FROM herois WHERE id = ?', [id]);\n  return Response(204);\n}\n\n ```"
+          },
+          "response": []
+        }
+      ],
+      "description": "Lista todos os heróis cadastrados"
+    },
+    {
+      "name": "Habilidades",
+      "item": [
+        {
+          "name": "GET",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/habilidades",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "habilidades"
+              ]
+            },
+            "description": "Lista com as habilidades dos herois\n\nif (request.method == 'GET' && request.url.path == 'habilidades') {  \nfinal result = db.select('SELECT \\* FROM habilidades');\n\n```\n  return Response.ok(\n    jsonEncode(result),\n    headers: {\n      'Content-Type': 'application/json',\n      'Access-Control-Allow-Origin': '*',\n    },\n  );\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Busca por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/habilidades",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "habilidades"
+              ]
+            },
+            "description": "if (request.method == 'GET' &&  \nrequest.url.pathSegments.length == 2 &&  \nrequest.url.pathSegments\\[0\\] == 'habilidades') {  \nfinal id = request.url.pathSegments\\[1\\];\n\n```\n  final result = db.select('SELECT * FROM abilities WHERE id = ?', [id]);\n  if (result.isEmpty) {\n    return Response(404, body: 'Habilidade não encontrada');\n  }\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Habilidade do heroi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/habilidades",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "habilidades"
+              ]
+            },
+            "description": "if (request.method == 'GET' &&  \nrequest.url.pathSegments.length == 3 &&  \nrequest.url.pathSegments\\[0\\] == 'herois' &&  \nrequest.url.pathSegments\\[2\\] == 'habilidades') {  \nfinal heroId = request.url.pathSegments\\[1\\];\n\n```\n  final result = db.select('SELECT * FROM habilidades WHERE heroId = ?', [\n    heroId,\n  ]);\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/habilidades",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "habilidades"
+              ]
+            },
+            "description": "if (request.method == 'PUT' &&  \nrequest.url.pathSegments.length == 2 &&  \nrequest.url.pathSegments\\[0\\] == 'habilidades') {  \nfinal id = request.url.pathSegments\\[1\\];  \nfinal body = jsonDecode(await request.readAsString());\n\n```\n  db.execute(\n    'UPDATE abilities SET nome = ?, descricao = ?, heroId = ? WHERE id = ?',\n    [body['nome'], body['descricao'], body['heroId'], id],\n  );\n  return Response(200, body: 'Habilidade atualizada');\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/habilidades",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "habilidades"
+              ]
+            },
+            "description": "if (request.method == 'DELETE' &&  \nrequest.url.pathSegments.length == 2 &&  \nrequest.url.pathSegments\\[0\\] == 'herois') {  \nfinal id = request.url.pathSegments\\[1\\];\n\n```\n  db.execute('DELETE FROM herois WHERE id = ?', [id]);\n  return Response(204);\n}\n\n ```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}
